@@ -46,15 +46,79 @@ By default, SQLite data persists in `placement.db` and resumes persist in `uploa
 
 These are local starter credentials only. Change them before sharing a local instance. Public student registration cannot create administrator accounts.
 
-## Deploy on Render
+## How CampusConnect Works
 
-The included `render.yaml` configures a persistent 1 GB disk mounted at `/var/data`. SQLite data is stored at `/var/data/placement.db` and uploaded resumes at `/var/data/uploads`, so both survive service restarts and redeployments. The blueprint uses a paid Starter web service because persistent disks require a paid Render service.
+CampusConnect is a full-stack campus placement management portal designed to simplify the placement process for students and administrators.
 
-1. Push the project to a Git repository and create a Render Blueprint from `render.yaml`.
-2. In the Render service environment settings, retrieve/set `ADMIN_EMAIL` and the generated `ADMIN_PASSWORD`. Set a strong `SECRET_KEY` if rotating the generated one.
-3. Deploy and sign into the administrator account to schedule the first drives.
+1. Student Registration and Login
 
-Keep the disk attached to the service and back up its data. A single SQLite disk is appropriate for a small starter deployment; move to managed PostgreSQL and private object storage before scaling to multiple instances or handling institutional production data.
+- Students can create an account and log in securely.
+- User authentication is handled by the backend.
+- Passwords are stored in hashed form.
+
+2. Student Dashboard
+
+- View available placement opportunities.
+- Browse and search job listings.
+- Check company and job information.
+- Upload resumes in PDF format.
+- Apply for placement opportunities.
+
+3. Application Management
+
+- Students can submit applications for available jobs.
+- Application information is stored in the database.
+- Students can track the status of their applications.
+
+4. Admin Dashboard
+
+- Administrators can add and manage job postings.
+- View student applications.
+- Update application statuses.
+- Manage placement opportunities.
+
+Technology Stack
+
+Technology| Purpose
+HTML| Webpage structure
+CSS| Styling and responsive design
+JavaScript| Frontend functionality
+Python| Backend programming
+FastAPI| Backend API development
+SQLAlchemy| Database interaction
+SQLite| Data storage
+JWT| User authentication
+
+System Architecture
+
+The application follows a frontend-backend architecture.
+
+1. The frontend provides the interface for students and administrators.
+2. JavaScript sends HTTP requests to the FastAPI backend.
+3. FastAPI processes requests, performs authentication and handles application logic.
+4. SQLAlchemy communicates with the SQLite database.
+5. The backend returns responses to the frontend, where the results are displayed to users.
+
+Project Workflow
+
+Student/Admin → Frontend Interface → FastAPI Backend → Database → Response to Frontend
+
+Key Features
+
+- Student authentication and registration.
+- Job listing and search functionality.
+- PDF resume uploads.
+- Online job applications.
+- Application status tracking.
+- Admin job and application management.
+
+Future Improvements
+
+- Email notifications for application updates.
+- Advanced placement analytics.
+- Company-specific placement drive scheduling.
+- Integration with a cloud database and file storage.
+
 
 ## Docker
 
