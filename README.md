@@ -46,7 +46,7 @@ By default, SQLite data persists in `placement.db` and resumes persist in `uploa
 
 These are local starter credentials only. Change them before sharing a local instance. Public student registration cannot create administrator accounts.
 
-## How CampusConnect Works
+## Project Architecture and Working
 
 CampusConnect is a full-stack campus placement management portal designed to simplify the placement process for students and administrators.
 
