@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect — Placement Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span> Campus<span>Connect</span></a>
+  <nav id="nav-links"></nav>
+  <div id="nav-actions"></div>
+</header>
+<main id="workspace"></main>
+<footer><a class="brand" href="#"><span class="brand-mark">C</span> Campus<span>Connect</span></a><span>Placement drives, applications and outcomes in one place.</span><span>© 2026 CampusConnect</span></footer>
+<div class="modal-backdrop hidden" id="auth-modal" onclick="if(event.target===this)closeAuth()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()" aria-label="Close">×</button>
+    <div class="eyebrow">CAMPUS PLACEMENT PORTAL</div>
+    <h2 id="auth-title">Welcome back.</h2>
+    <p id="auth-desc">Sign in to continue to your placement dashboard.</p>
+    <div class="auth-tabs"><button id="tab-login" class="active" onclick="switchAuth('login')">Log in</button><button id="tab-register" onclick="switchAuth('register')">Student account</button></div>
+    <form id="auth-form" onsubmit="submitAuth(event)">
+      <div id="register-fields" class="hidden">
+        <label>Full name<input name="name" required maxlength="100" placeholder="Your name"></label>
+        <label>Department<input name="department" maxlength="100" placeholder="e.g. Computer Science"></label>
+        <label>Graduation year<input name="graduation_year" type="number" min="1970" max="2100" value="2027"></label>
+      </div>
+      <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+      <div id="auth-error" class="error" role="alert"></div>
+      <button class="btn btn-dark full" type="submit" id="auth-submit">Log in →</button>
+    </form>
+    <small class="modal-note">Local demo credentials are documented in the README. Deployment credentials are configured through environment variables.</small>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
